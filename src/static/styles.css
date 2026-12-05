@@ -73,6 +73,21 @@ header h2 {
   font-size: 1.2rem;
 }
 
+.view-toggle {
+  display: flex;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.view-toggle button {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.view-toggle button[aria-pressed="true"] {
+  background-color: white;
+  color: var(--primary);
+}
+
 main {
   display: flex;
   flex-wrap: wrap;
@@ -119,6 +134,7 @@ section h3 {
 
 .activities-content {
   flex: 1;
+  min-width: 0;
 }
 
 /* Desktop layout */
@@ -146,6 +162,69 @@ section h3 {
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 15px;
   width: 100%;
+}
+
+.calendar-scroll {
+  overflow-x: auto;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: 58px repeat(7, minmax(110px, 1fr));
+  min-width: 828px;
+}
+
+.calendar-heading {
+  padding: 8px 2px;
+  text-align: center;
+  font-weight: bold;
+  border-bottom: 1px solid var(--border);
+}
+
+.calendar-times,
+.calendar-day {
+  position: relative;
+}
+
+.calendar-time {
+  position: absolute;
+  right: 6px;
+  transform: translateY(-50%);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.calendar-day {
+  border-left: 1px solid var(--border);
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--border-light) 0,
+    var(--border-light) 1px,
+    transparent 1px,
+    transparent 80px
+  );
+}
+
+.calendar-entry {
+  position: absolute;
+  padding: 3px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.calendar-entry strong,
+.calendar-entry span {
+  display: block;
+}
+
+.calendar-note {
+  margin: 10px 0;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
 }
 
 .activity-card {
